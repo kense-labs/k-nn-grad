@@ -1,6 +1,6 @@
 # k-nn-grad
 
-K1703 · 反向传播引擎 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1703 · 反向传播引擎 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 反向传播自动求导引擎，对单层线性+平方误差网络 L = 0.5*(w·x + b - y)^2 精确计算权重与偏置梯度。
 
@@ -11,7 +11,7 @@ K1703 · 反向传播引擎 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import nn_grad;`：
 
 ```sh
-k add kense-labs/k-nn-grad --version "^0.1.0"
+k add kense-labs/k-nn-grad --version "^0.1.1"
 k lock
 k audit
 ```
