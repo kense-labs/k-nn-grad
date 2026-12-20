@@ -2,7 +2,7 @@ namespace nn_grad;
 
 import std;
 import math;
-import .internal.core;
+import .internal.nn_grad_core;
 
 struct GradTape {
     ok:   bool   = false,
@@ -28,7 +28,7 @@ fn backward(w: const f64[:], x: const f64[:], b: f64, target: f64) -> GradTape {
     if !is_finite(b) || !is_finite(target) {
         return GradTape { ok: false, rc: 2, .. };
     }
-    let pred = core::dot_wx(w, x, n) + b;
+    let pred = nn_grad_core::dot_wx(w, x, n) + b;
     let err = pred - target;
     var out = GradTape { ok: true, rc: 0, loss: 0.5 * err * err, db: err, .. };
     for i in 0..n {
