@@ -13,14 +13,14 @@ struct GradTape {
     dx:   f64[8] = [0.0; 8],
 }
 
-fn grad_diagnostic(rc: i64) -> const u8[:] {
+inline fn grad_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid or mismatched tensor shape"; }
     return "non-finite input tensor";
 }
 
 // Forward + Backward for L = 0.5 * (w.x + b - target)^2
-fn backward(w: const f64[:], x: const f64[:], b: f64, target: f64) -> GradTape {
+inline fn backward(w: const f64[:], x: const f64[:], b: f64, target: f64) -> GradTape {
     let n = w.len;
     if n < 1 || n > 8 || x.len != n {
         return GradTape { ok: false, rc: 1, .. };
